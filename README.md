@@ -1,30 +1,24 @@
-# Personal Research Office
+# [Your Name] — Research Office
 
-A minimal, multi-page personal research website built with plain HTML, CSS, and JavaScript. All copy and links in square brackets or marked as examples are placeholders.
+A static, multi-page GitHub Pages site with a dark, futuristic academic visual direction. Built with HTML, CSS, and vanilla JavaScript; no build tools are required.
 
 ## Pages
 
-- `index.html` — home page
-- `about.html` — About Me
-- `projects.html` — Projects
-- `publications.html` — Publications
-- `blog.html` — Blog / notebook
-- `experience.html` — Experience and education
-- `contact.html` — Contact details and external profiles
+About Me, Projects, Publications, Blog, Experience, and Contact each have their own HTML page. `index.html` is the landing page.
 
-## Preview locally
+## Interactive details
 
-Open `index.html` in a browser. The site uses relative links and does not require a build step or server.
+- A live UTC clock and animated research counters
+- A responsive navigation index for smaller screens
+- Project and publication category filters
+- Subtle orbital artwork, hover states, and reduced-motion support
 
-## Publish with GitHub Pages
+## Preview and publish
 
-1. Create a new GitHub repository. A repository named `yourusername.github.io` publishes at `https://yourusername.github.io/`; a regular repository publishes at `https://yourusername.github.io/repository-name/`.
-2. Add the contents of this folder to the repository's root and commit them to the `main` branch.
-3. In the repository, open **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
-4. After GitHub finishes publishing, open the Pages URL shown in Settings.
+Open `index.html` in a browser to preview. To publish, create a GitHub repository, add the contents of this folder to its root, and enable GitHub Pages from **Settings → Pages** using the `main` branch and `/ (root)`. See GitHub Pages settings for the published URL.
 
-## Personalize
+## Replace the placeholders
 
-Search the HTML pages for `[Your Name]`, square-bracketed prompts, and example dates. Replace the email and profile URLs on `contact.html`. Update the page title, descriptions, and initials (`[YN]`) too. The visual style and typography are shared through `assets/site.css`.
+Update `[YOUR NAME]`, locations, research summaries, dates, email, and profile links in the HTML and `assets/site.js`. The page content is defined in the `pages` object in `assets/site.js`; the shared layout and visual system are in `assets/style.css`.
 
-The stylesheet loads its fonts from Google Fonts when a visitor is online; system serif and sans-serif fallbacks are included.
+Fonts load from Google Fonts when online; system fallbacks are included.
