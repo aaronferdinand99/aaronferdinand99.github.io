@@ -11,7 +11,8 @@ About Me, Projects, Publications, Blog, Experience, and Contact each have their 
 - A live UTC clock and animated research counters
 - A responsive navigation index for smaller screens
 - Project and publication category filters
-- Subtle orbital artwork, hover states, and reduced-motion support
+- A pointer-reactive research observatory with phase-space, model-graph, and synthetic climate-field views
+- Original contour and orbital artwork, hover states, and reduced-motion support
 
 ## Preview and publish
 
@@ -19,6 +20,6 @@ Open `index.html` in a browser to preview. To publish, create a GitHub repositor
 
 ## Replace the placeholders
 
-Update `[YOUR NAME]`, locations, research summaries, dates, email, and profile links in the HTML and `assets/site.js`. The page content is defined in the `pages` object in `assets/site.js`; the shared layout and visual system are in `assets/style.css`.
+Update `[YOUR NAME]`, locations, research summaries, dates, email, and profile links in the HTML and `assets/site.js`. The page content is defined in the `pages` object in `assets/site.js`; the shared layout and visual system are in `assets/style.css`. The homepage observatory renderer is isolated in `assets/js/observatory.js`; its climate contours are synthetic illustrations, not observational data.
 
 Fonts load from Google Fonts when online; system fallbacks are included.
