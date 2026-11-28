@@ -14,7 +14,8 @@ const nav = document.querySelector('#nav');
 const toggle = document.querySelector('.nav-toggle');
 
 const pageTitle = file === 'index.html' ? 'Research Office' : page.label.split('/').pop().trim();
-document.title = `${pageTitle} — [Your Name]`;
+const siteName = document.querySelector('.brand').getAttribute('aria-label').split(',')[0];
+document.title = `${pageTitle} — ${siteName}`;
 content.innerHTML = `<section class="page-head"><div class="eyebrow"><span>${page.label}</span><span>[ OPEN RESEARCH / 2025 ]</span></div><h1>${page.title.replace(/\n/g, ' ')}</h1><p>${page.desc}</p></section><section class="page-body">${page.body}</section>`;
 
 document.querySelectorAll('#nav a').forEach(link => {
