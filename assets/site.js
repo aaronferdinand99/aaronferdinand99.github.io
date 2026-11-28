@@ -7,4 +7,71 @@ const pages={
 'experience.html':{label:'TRAJECTORY / EXPERIENCE',title:'A path through<br><span>disciplines.</span>',desc:'Selected roles, education, and collaborations. Details shown are placeholders.',body:`<div class="timeline"><article class="row"><span class="row-date">20XX—NOW</span><div><span class="tag">RESEARCH</span><h2>[Current research role]</h2><p>[Lab / institution] · [Location]. One sentence about your focus and contribution.</p></div></article><article class="row"><span class="row-date">20XX—20XX</span><div><span class="tag">INDUSTRY / ACADEMIA</span><h2>[Previous role or fellowship]</h2><p>[Organization]. Briefly describe the work, methods, or outcomes.</p></div></article><article class="row"><span class="row-date">20XX—20XX</span><div><span class="tag">EDUCATION</span><h2>[PhD / MSc / degree]</h2><p>[University] · [Field]. Thesis: “[Placeholder title].”</p></div></article><article class="row"><span class="row-date">20XX</span><div><span class="tag">EDUCATION</span><h2>[Additional training or qualification]</h2><p>[Institution / program]</p></div></article></div>`},
 'contact.html':{label:'CONNECT / CONTACT',title:'Ideas travel<br><span>further together.</span>',desc:'For research collaborations, speaking, or questions about the work.',body:`<div class="about-grid"><div class="copy"><p class="lead">Have a question, a dataset, or a problem that could use another perspective?</p><p>Write to <a class="read" href="mailto:you@example.com">you@example.com ↗</a></p><p>[Replace with your preferred contact note and email address.]</p></div><aside class="sidebox"><div class="micro">NETWORK NODES</div><p><a href="https://github.com/yourusername">GitHub ↗</a></p><p><a href="https://orcid.org/">ORCID ↗</a></p><p><a href="https://scholar.google.com/">Google Scholar ↗</a></p><p><a href="https://www.linkedin.com/">LinkedIn ↗</a></p></aside></div>`}
 };
-const file=location.pathname.split('/').pop()||'index.html';const page=pages[file]||pages['index.html'];document.title=page.label.split('/').pop().trim()+' — [Your Name]';document.querySelector('#content').innerHTML=`<section class="page-head"><div class="eyebrow">${page.label} <span style="float:right">[ OPEN RESEARCH / 2025 ]</span></div><h1>${page.title.replace('\n','')}</h1><p>${page.desc}</p></section><section class="page-body">${page.body}</section>`;document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')===file)a.setAttribute('aria-current','page')});document.querySelector('#year').textContent=new Date().getFullYear();const nav=document.querySelector('#nav'),toggle=document.querySelector('.nav-toggle');toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!open));nav.classList.toggle('open',!open)});function tick(){document.querySelector('#clock').textContent=new Date().toISOString().slice(11,19)+' UTC'}tick();setInterval(tick,1000);document.querySelectorAll('[data-count]').forEach(el=>{const target=Number(el.dataset.count);let n=0;const timer=setInterval(()=>{n++;el.textContent=String(n).padStart(2,'0');if(n>=target)clearInterval(timer)},55)});document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('[data-category]').forEach(item=>{item.hidden=btn.dataset.filter!=='all'&&!item.dataset.category.split(' ').includes(btn.dataset.filter)}));
+const file = location.pathname.split('/').filter(Boolean).pop() || 'index.html';
+const page = pages[file] || pages['index.html'];
+const content = document.querySelector('#content');
+const nav = document.querySelector('#nav');
+const toggle = document.querySelector('.nav-toggle');
+
+const pageTitle = file === 'index.html' ? 'Research Office' : page.label.split('/').pop().trim();
+document.title = `${pageTitle} — [Your Name]`;
+content.innerHTML = `<section class="page-head"><div class="eyebrow"><span>${page.label}</span><span>[ OPEN RESEARCH / 2025 ]</span></div><h1>${page.title.replace(/\n/g, ' ')}</h1><p>${page.desc}</p></section><section class="page-body">${page.body}</section>`;
+
+document.querySelectorAll('#nav a').forEach(link => {
+  if (link.getAttribute('href') === file) link.setAttribute('aria-current', 'page');
+});
+document.querySelector('#year').textContent = new Date().getFullYear();
+
+function closeNavigation() {
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.querySelector('b').textContent = '＋';
+  nav.classList.remove('open');
+}
+
+toggle.addEventListener('click', () => {
+  const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+  toggle.setAttribute('aria-expanded', String(!isOpen));
+  toggle.querySelector('b').textContent = isOpen ? '＋' : '－';
+  nav.classList.toggle('open', !isOpen);
+});
+nav.addEventListener('click', event => {
+  if (event.target.closest('a')) closeNavigation();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeNavigation();
+});
+
+function tick() {
+  const now = new Date();
+  document.querySelector('#clock').textContent = `${now.toISOString().slice(11, 19)} UTC`;
+}
+tick();
+window.setInterval(tick, 1000);
+
+document.querySelectorAll('[data-count]').forEach(element => {
+  const target = Number(element.dataset.count);
+  let count = 0;
+  const timer = window.setInterval(() => {
+    count += 1;
+    element.textContent = String(count).padStart(2, '0');
+    if (count >= target) window.clearInterval(timer);
+  }, 55);
+});
+
+document.querySelectorAll('.filterbar').forEach(filterbar => {
+  const buttons = [...filterbar.querySelectorAll('[data-filter]')];
+  const rows = [...document.querySelectorAll('[data-category]')];
+  buttons.forEach(button => {
+    button.setAttribute('aria-pressed', String(button.classList.contains('active')));
+    button.addEventListener('click', () => {
+      buttons.forEach(item => {
+        const active = item === button;
+        item.classList.toggle('active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+      rows.forEach(row => {
+        row.hidden = button.dataset.filter !== 'all' && !row.dataset.category.split(/\s+/).includes(button.dataset.filter);
+      });
+    });
+  });
+});
