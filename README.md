@@ -1,4 +1,4 @@
-# [Your Name] — Research Office
+# Aaron Ferdinand — Research Office
 
 A static, multi-page GitHub Pages site with a dark, futuristic academic visual direction. Built with HTML, CSS, and vanilla JavaScript; no build tools are required.
 
